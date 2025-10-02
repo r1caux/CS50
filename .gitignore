@@ -14,3 +14,6 @@ venv/
 
 # Jupyter notebooks
 .ipynb_checkpoints/
+
+# Ignore SQLite databases
+*.db
