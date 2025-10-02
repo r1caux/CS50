@@ -1,3 +1,2 @@
-# Ignore SQLite databases
 ./movies.db
 ./output.txt
