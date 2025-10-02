@@ -1,7 +1,7 @@
 import os
 
-from cs50 import SQL
-from flask import Flask, flash, jsonify, redirect, render_template, request, session
+from cs50 import SQL # type: ignore
+from flask import Flask, flash, jsonify, redirect, render_template, request, session # type: ignore
 
 # Configure application
 app = Flask(__name__)
