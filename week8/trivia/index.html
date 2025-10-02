@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            function checkAnswer(event)
+                {
+                    var buttons = document.querySelectorAll('.part1-button');
+
+                    buttons.forEach(function(button) {
+                        button.style.backgroundColor = '';
+                    });
+
+                    var triggerObject = event.target;
+
+                    if (triggerObject.textContent == 'Velcro')
+                    {
+                        triggerObject.style.backgroundColor = 'green';
+                        document.querySelector('#answer1').innerHTML = "Correct!";
+                    }
+                    else
+                    {
+                        triggerObject.style.backgroundColor = 'red';
+                        document.querySelector('#answer1').innerHTML = "Incorrect!";
+                    }
+                }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                document.querySelector('#form2').addEventListener('submit', function(e) {
+                    let input = document.querySelector('#input2').value;
+
+                    if (input.toLowerCase() == 'italy')
+                    {
+                        document.querySelector('#input2').style.backgroundColor = 'green';
+                        document.querySelector('#answer2').innerHTML = "Correct!";
+                    }
+                    else
+                    {
+                        document.querySelector('#input2').style.backgroundColor = 'red';
+                        document.querySelector('#answer2').innerHTML = "Incorrect!";
+                    }
+                    e.preventDefault();
+                })
+            });
+
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <!-- TODO: Add multiple choice question here -->
+                <h3>Which of the following scientific inventions has Swiss roots?</h3>
+                <div id="answer1"></div>
+                <button type="button" onclick="checkAnswer(event)" id="buttonA" class="part1-button">World Wide Web</button>
+                <button type="button" onclick="checkAnswer(event)" id="buttonB" class="part1-button">Microwave Oven</button>
+                <button type="button" onclick="checkAnswer(event)" id="buttonC" class="part1-button">Velcro</button>
+                <button type="button" onclick="checkAnswer(event)" id="buttonD" class="part1-button">Ballpoint Pen</button>
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <!-- TODO: Add free response question here -->
+                <h3>Which country was the first in the world to produce colored banknotes?</h3>
+                <div id="answer2"></div>
+                <form id="form2">
+                    <label for="input2">Country name:</label>
+                    <input autocomplete="off" id="input2" type="text">
+                    <input type="submit" value="Check Answer">
+                </form>
+            </div>
+        </div>
+
+    </body>
+</html>

@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Root variables
+   ========================================================================== */
+:root{
+  /* Slider */
+  --slider-track-h: 20px;     /* bar thickness */
+  --slider-thumb:   20px;     /* knob diameter */
+  --slider-label-y: -5px;     /* label offset above track */
+
+  /* Filters panel */
+  --filter-panel-max-h: min(40vh, 155px);   /* list scroller height */
+
+  /* Sticky offsets */
+  --nav-h: 56px;               /* will be overridden by JS if present */
+  --sticky-gap: 0px;           /* extra space below navbar when sticking */
+
+  /* Layout shell (filters + results) */
+  --filters-min: 300px;        /* min width of the filters column */
+  --filters-max: 420px;        /* max width of the filters column */
+  --shell-gap:   24px;         /* gap between filters and results */
+
+  /* Cards grid */
+  --card-min: 390px;           /* minimum card width (controls # of columns) */
+  --card-gap: 16px;            /* gap between cards */
+
+  /* Page padding for fluid container */
+  --page-pad: clamp(12px, 2vw, 24px);
+}

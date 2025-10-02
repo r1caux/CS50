@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+    <div class="section">
+        <h2>History</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col" class="text-start">Timestamp</th>
+                    <th scope="col" class="text-start">Symbol</th>
+                    <th scope="col" class="text-start">Shares</th>
+                    <th scope="col" class="text-end">Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for trans in transactions %}
+                    <tr>
+                        <td class="text-start">{{ trans.timestamp }}</td>
+                        <td class="text-start">{{ trans.symbol }}</td>
+                        <td class="text-start">{{ trans.shares }}</td>
+                        <td class="text-end">{{ trans.price }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

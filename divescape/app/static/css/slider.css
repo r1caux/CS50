@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Dual-range slider (water temperature)
+   ========================================================================== */
+/* Wrapper reserves space for value bubbles */
+.dual-range{
+  position: relative;
+  height: calc(var(--slider-thumb) + 40px);
+}
+
+/* Track */
+.dual-range .track{
+  position: absolute;
+  left: 0; right: 0;
+  top: 50%; transform: translateY(-50%);
+  height: var(--slider-track-h);
+  border-radius: 999px;
+  background: var(--cs4-track, #e9ecef);
+  z-index: 1;
+}
+
+/* Filled portion — flat bar + circular caps so it tucks under thumbs */
+.dual-range .track .fill{
+  position: absolute; top: 0; bottom: 0; left: 0; right: 0;
+  border-radius: 0;                               /* flat bar avoids seam */
+  background: var(--cs4-fill, #0d6efd40);
+}
+
+/* Inputs stacked on same center line */
+.dual-range input[type=range]{
+  position: absolute; left: 0; right: 0;
+  top: 50%; transform: translateY(-50%);
+  height: var(--slider-thumb);
+  background: transparent;
+  pointer-events: none;
+  -webkit-appearance: none; appearance: none;
+  z-index: 2;
+}
+.dual-range input[type=range]::-webkit-slider-runnable-track{
+  height: var(--slider-track-h);
+  background: transparent;
+}
+.dual-range input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance: none; appearance: none;
+  width: var(--slider-thumb); height: var(--slider-thumb);
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #787878;
+  pointer-events: auto; cursor: grab;
+  margin-top: calc((var(--slider-track-h) - var(--slider-thumb))/2); /* vertical center */
+  transition: transform .08s ease, box-shadow .12s ease;
+}
+.dual-range input[type=range]:active::-webkit-slider-thumb{
+  transform: scale(1.05);
+  box-shadow: 0 0px 8px rgba(75, 75, 75, 0.4);
+  cursor: grabbing;
+}
+
+/* Value bubbles on thumbs */
+.dual-range .thumb-label{
+  position: absolute;
+  top: var(--slider-label-y);
+  transform: translateX(-50%);
+  font-size: 12px; line-height: 1;
+  padding: 2px 6px;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+  color: #212529;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 3;
+}

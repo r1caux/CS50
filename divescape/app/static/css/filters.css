@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Two-column shell + sticky filters
+   ========================================================================== */
+/* Make sure ancestors don't create a new scrolling context for sticky */
+.results-shell,
+.filters-col { overflow: visible; }
+
+/* Desktop: grid shell with fixed filters track and flexible results track */
+@media (min-width: 992px){
+  .results-shell{
+    display: grid;
+    grid-template-columns: minmax(var(--filters-min), var(--filters-max)) 1fr;
+    align-items: start;
+    column-gap: var(--shell-gap);
+  }
+  .filters-col, .results-col{ min-width: 0; }
+  .filters-col{ align-self: start; }
+}
+/* --- Sticky filters (grid item) ----------------------------------------- */
+@media (min-width: 992px){
+  /* Make the left grid column itself sticky */
+  .filters-col{
+    position: sticky;
+    top: calc(var(--nav-h) + var(--sticky-gap));
+    align-self: start;     /* pin to top of grid track */
+    height: fit-content;   /* shrink-wrap so sticky can work correctly */
+    overflow: visible;     /* ensure no scrolling context is created here */
+    z-index: 1020;
+  }
+}
+
+/* Prevent double-sticky rules on the inner card (we moved stickiness up) */
+.filters-sticky{
+  position: static;        /* neutralize any sticky set in markup */
+}
+
+/* If you keep any header on the right column that should stick as well */
+.results-header-sticky{
+  position: sticky;
+  top: calc(var(--nav-h) + var(--sticky-gap));
+  z-index: 1010;
+  background: var(--bs-body-bg, #fff);
+}
+
+/* ==========================================================================
+   Filter lists (Regions / Marine Life)
+   ========================================================================== */
+.scroll-panel{
+  max-height: var(--filter-panel-max-h);
+  overflow-y: auto;
+  padding-right: 4px;                 /* keep content off the scrollbar */
+  -webkit-overflow-scrolling: touch;  /* smooth on iOS */
+  scrollbar-gutter: stable both-edges;
+}
+
+/* We still toggle these classes from JS; neutralize height differences */
+.scroll-panel.collapsed,
+.scroll-panel.expanded{
+  max-height: var(--filter-panel-max-h);
+}
+
+/* Hide legacy “Show more” buttons if still present in markup */
+#regionsMore, #speciesMore{ display: none !important; }

@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+    <div class="section">
+        <h2>Quotes</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col" class="text-start">Symbol</th>
+                    <th scope="col" class="text-start">Name</th>
+                    <th scope="col" class="text-end">Price</th>
+                    <th scope="col" class="text-start">Shares</th>
+                    <th scope="col" class="text-end">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prt in portfolio %}
+                    <tr>
+                        <td class="text-start">{{ prt.symbol }}</td>
+                        <td class="text-start">{{ prt.name }}</td>
+                        <td class="text-end">{{ prt.price }}</td>
+                        <td class="text-start">{{ prt.shares }}</td>
+                        <td class="text-end">{{ prt.total }}</td>
+                    </tr>
+                {% endfor %}
+                <tr>
+                    <td colspan="5" style="height: 1rem; border-bottom: none;"></td>
+                </tr>
+
+            <!-- Cash -->
+                <tr>
+                    <td colspan="3" style="border-top: none; border-bottom: none;"></td> <!-- empty cells before the last two -->
+                    <td class="text-start fw-bold" style="border-top: none; border-bottom: none;">Stocks</td>
+                    <td class="text-end fw-bold" style="border-top: none; border-bottom: none;">{{ total_stocks_value }}</td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="border-top: none; border-bottom: none;"></td> <!-- empty cells before the last two -->
+                    <td class="text-start fw-bold" style="border-top: none; border-bottom: none;">Cash</td>
+                    <td class="text-end fw-bold" style="border-top: none; border-bottom: none;">{{ cash }}</td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="border-top: none; border-bottom: none;"></td> <!-- empty cells before the last two -->
+                    <td class="text-start fw-bold" style="border-top: 2px solid #000; border-bottom: 3px double black;">TOTAL</td>
+                    <td class="text-end fw-bold" style="border-top: 2px solid #000; border-bottom: 3px double black;">{{ grand_total }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

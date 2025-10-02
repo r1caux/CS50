@@ -1,0 +1,9 @@
+/* ==========================================================================
+   Cards & small UI tweaks
+   ========================================================================== */
+#tempSlider { margin: 6px 4px 10px; }
+.season-btn.active.btn-outline-success { background-color: var(--bs-success);   color: #fff; border-color: var(--bs-success); }
+.season-btn.active.btn-outline-primary { background-color: var(--bs-primary);   color: #fff; border-color: var(--bs-primary); }
+.season-btn.active.btn-outline-secondary{ background-color: var(--bs-secondary); color: #fff; border-color: var(--bs-secondary); }
+.form-check-sm .form-check-label { font-size: .9rem; }
+.form-check-sm .form-check-input { transform: scale(.95); margin-top: .2rem; }

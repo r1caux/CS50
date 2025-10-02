@@ -1,0 +1,29 @@
+/* ==========================================================================
+   CSS Imports
+   ========================================================================== */
+
+/* Variables: CSS custom properties for layout, colors, sizing, etc. */
+@import url("./variables.css");
+
+/* Global layout: container, page padding, and positioning. */
+@import url("./layout.css");
+
+/* Navbar and search styles: positioning, responsive behavior. */
+@import url("./navbar.css");
+
+/* Filters panel and sticky filters: sidebar, scroll panels, sticky headers. */
+@import url("./filters.css");
+
+/* Results grid and cards: grid layout, card appearance, canvas sizing. */
+@import url("./results.css");
+
+/* Compare drawer: floating compare bar and its actions. */
+@import url("./compare.css");
+
+/* Card tweaks and small UI adjustments: buttons, checklists, etc. */
+@import url("./cards.css");
+
+/* Dual-range slider: temperature slider and value bubbles. */
+@import url("./slider.css");
+
+

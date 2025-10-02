@@ -1,0 +1,32 @@
+Spotify Wrapped is a feature presenting Spotify users’ 100 most played songs from the past year.
+In 2021, Spotify Wrapped calculated an “Audio Aura” for each user, a “reading of [their] two most
+prominent moods as dictated by [their] top songs and artists of the year.”
+Suppose Spotify determines an audio aura by looking at the average energy, valence, and danceability
+of a person’s top 100 songs from the past year. In answers.txt, reflect on the following questions:
+
+If songs.db contains the top 100 songs of one listener from 2018, how would you characterize their audio aura?
+    SELECT AVG(energy), AVG(valence), AVG(danceability) FROM songs;
+    +-------------+--------------+-------------------+
+    | AVG(energy) | AVG(valence) | AVG(danceability) |
+    +-------------+--------------+-------------------+
+    | 0.65906     | 0.484443     | 0.71646           |
+    +-------------+--------------+-------------------+
+
+    With an average energy of 0.659, valence of 0.484, and danceability of 0.716, the listener’s audio aura suggests a mood that is moderately energetic, emotionally balanced, and groovy.
+
+Hypothesize about why the way you’ve calculated this aura might not be very representative of the listener.
+    The method takes a simple average of energy, valence, and danceability across the top 100 songs.
+    While this provides a rough overview, it may not fully capture the diversity in listening behavior.
+    Some issues include:
+    - Averages ignore extremes: A listener might enjoy a mix of very happy and very sad songs — averaging them could misleadingly suggest emotional neutrality.
+    - No weight for listening frequency: All songs are treated equally, even if some were listened to hundreds of times and others only once.
+    - Mood complexity is lost: Songs can be high-energy but low-valence (angry or intense), or low-energy with high valence (relaxed and joyful). Averaging oversimplifies these contrasts.
+    - Context matters: The mood of a song can be situational — workout playlists vs. sleep playlists — which this method doesn’t consider.
+    - No favorites: These songs could be played by different playlists. It doesn't mean the listener actually liked the specific songs.
+
+What better ways of calculating this aura would you propose?
+    - Weight by play count or duration: Give more weight to songs the user listens to most frequently or for the longest total time.
+    - Cluster analysis: Use mood clusters in the song features (energy, valence, danceability), and identify the most dominant ones rather than averaging.
+    - Time-of-day or context-based segmentation: Separate songs by when they’re played (e.g., morning vs. night) or by playlist types, and analyze mood per context.
+    - Emotional spectrum mapping: Use more granular mood labels (e.g., sad, nostalgic, euphoric, aggressive) through machine learning or lyrical content analysis.
+    - User feedback loop: Ask users how they perceive their own mood to personalize aura labeling beyond just the numbers.

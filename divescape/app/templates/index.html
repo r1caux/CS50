@@ -1,0 +1,135 @@
+<!-- index.html: Main search and results page -->
+<!-- Contains filters panel, results grid, and compare drawer -->
+{% extends "layout.html" %}
+{% block navbar_search %}
+  <div class="navbar-search-abs">
+    <input id="destSearch"
+           class="form-control form-control-sm"
+           type="search"
+           placeholder="Search destinations…"
+           autocomplete="off">
+    <span id="destResultCount" class="ms-2 text-nowrap" aria-live="polite"></span>
+  </div>
+{% endblock %}
+{% block content %}
+<div class="my-3">
+  <div class="results-shell">
+    <!-- LEFT: Filters -->
+    <div class="filters-col">
+      <div class="card shadow-sm filters-sticky">
+        <div class="card-body">
+          <h5 class="card-title">Filters</h5>
+
+          <!-- Months -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="form-label mb-0">Months</label>
+              <button type="button" id="clearMonths" class="btn btn-sm btn-outline-secondary">Clear</button>
+            </div>
+            <div id="monthsRow" class="d-flex flex-wrap gap-2">
+              {% for m in months %}
+                <button type="button" class="btn btn-outline-secondary btn-sm month-btn" data-month="{{ m.num }}">
+                  {{ m.name[:3] }}
+                </button>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Season -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="form-label mb-0">Season</label>
+              <button type="button" id="clearSeason" class="btn btn-sm btn-outline-secondary">Clear</button>
+            </div>
+            <div id="seasonsRow" class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline-success btn-sm season-btn" data-season="Dry">Dry</button>
+              <button type="button" class="btn btn-outline-primary btn-sm season-btn" data-season="Wet">Wet</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm season-btn" data-season="Shoulder">Shoulder</button>
+            </div>
+          </div>
+
+          <!-- Water Temperature -->
+          <div class="mb-3">
+            <label class="form-label d-block">Water Temperature (°C)</label>
+
+            <div id="tempSlider" class="dual-range custom-4" data-min="20" data-max="34" data-step="1">
+              <div class="track"><div class="fill"></div></div>
+
+              <!-- two native ranges stacked -->
+              <input type="range" id="rangeLo" min="20" max="34" step="1" value="20" aria-label="Min water temp">
+              <input type="range" id="rangeHi" min="20" max="34" step="1" value="34" aria-label="Max water temp">
+
+              <!-- floating labels on the thumbs -->
+              <div class="thumb-label lo" id="labelLo">20°C</div>
+              <div class="thumb-label hi" id="labelHi">34°C</div>
+            </div>
+
+
+          </div>
+
+          <!-- Regions -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="form-label mb-0">Regions</label>
+              <button type="button" id="clearRegions" class="btn btn-sm btn-outline-secondary">Clear</button>
+            </div>
+            <input id="regionSearch" class="form-control form-control-sm mb-2" placeholder="Search regions…">
+            <div id="regions" class="scroll-panel">
+              {% for r in regions %}
+                <div class="form-check form-check-sm">
+                  <input class="form-check-input region" type="checkbox" value="{{ r.region }}" id="region-{{ loop.index }}">
+                  <label class="form-check-label" for="region-{{ loop.index }}">{{ r.region }}</label>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+
+            <!-- Marine life -->
+            <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="form-label mb-0">Marine Life</label>
+              <div class="d-flex align-items-center">
+              <div class="btn-group btn-group-sm me-2" role="group" aria-label="Marine Life Filter Mode">
+                <input type="radio" class="btn-check" name="marineMode" id="marineOr" value="or" autocomplete="off" checked>
+                <label class="btn btn-outline-secondary" for="marineOr">OR</label>
+                <input type="radio" class="btn-check" name="marineMode" id="marineAnd" value="and" autocomplete="off">
+                <label class="btn btn-outline-secondary" for="marineAnd">AND</label>
+              </div>
+              <button type="button" id="clearMarine" class="btn btn-sm btn-outline-secondary">Clear</button>
+              </div>
+            </div>
+            <input id="speciesSearch" class="form-control form-control-sm mb-2" placeholder="Search marine life…">
+            <div id="species" class="scroll-panel">
+              {% for s in species %}
+              <div class="form-check form-check-sm">
+                <input class="form-check-input species" type="checkbox" value="{{ s.name }}" id="species-{{ loop.index }}">
+                <label class="form-check-label" for="species-{{ loop.index }}">{{ s.name }}</label>
+              </div>
+              {% endfor %}
+            </div>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Results -->
+    <div class="results-col">
+      <div id="resultsGrid"><!-- cards injected here --></div>
+    </div>
+  </div>
+
+  <!-- Compare drawer -->
+  <div id="compareDrawer" class="compare-drawer shadow d-none">
+    <div class="drawer-inner p-2">
+      <div id="compareList" class="small"></div>
+      <div class="actions">
+        <button id="compareClear" class="btn btn-sm btn-outline-secondary" type="button">Clear</button>
+        <a id="compareGo" class="btn btn-sm btn-primary disabled" href="#">Compare</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+{% endblock %}

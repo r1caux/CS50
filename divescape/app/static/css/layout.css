@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Global layout
+   ========================================================================== */
+
+/* Push page content below the fixed navbar */
+body { padding-top: var(--nav-h); }
+
+/* keep stable layout only for the main content */
+main.container.container-wide { scrollbar-gutter: stable; }
+@supports not (scrollbar-gutter: stable) {
+  html { overflow-y: scroll; }  /* fallback */
+}
+
+/* Fluid page container used by navbar and <main> on the index page */
+.container.container-wide{
+  max-width: none;   /* no Bootstrap cap (1320px) */
+  width: 100%;
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+  overflow: visible; /* don't block sticky descendants */
+}
+
+/* The navbar's inner container must be positioned for absolute children */
+.navbar .container { position: relative; }
+
+html {
+  overflow-y: scroll; /* Always show vertical scrollbar to avoid layout shift */
+}

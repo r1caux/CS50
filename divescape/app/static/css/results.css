@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Results grid (cards)
+   ========================================================================== */
+#resultsGrid{
+  /* Replace Bootstrap .row with a true CSS grid */
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr));
+  gap: var(--card-gap);
+  margin: 0;  /* neutralize any row negative margins if present */
+}
+#resultsGrid .result-item {
+  min-width: 0;
+  /* No entry animations */
+}
+
+/* Ensure all cards have equal height in the grid */
+#resultsGrid .result-item > a,
+#resultsGrid .result-item .card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Cards & small UI tweaks
+   ========================================================================== */
+.card-title { font-weight: 600; }
+canvas { width: 100%; }
+.card-link-wrapper { display: block; color: inherit; text-decoration: none; }
+
+/* Optional hover raise: subtle lift on hover */
+.card-link-wrapper .card {
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  will-change: transform, box-shadow;
+}
+.card-link-wrapper .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.10);
+  cursor: pointer;
+}
+

@@ -1,0 +1,14 @@
+# Creating a table:
+CREATE TABLE "friend" (
+    "id" INTEGER NOT NULL,
+    "first_name" TEXT NOT NULL,
+    "last_name" TEXT NOT NULL,
+    PRIMARY KEY("id")
+)
+
+Insert some values:
+INSERT INTO tablename(column1, column2)
+VALUES (value1, value2);
+
+.schema --> see table
+.quit --> quit sqlite3

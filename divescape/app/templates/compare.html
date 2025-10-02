@@ -1,0 +1,50 @@
+<!-- compare.html: Comparison page for selected destinations -->
+<!-- Shows temperature chart and comparison table for multiple destinations -->
+{% extends "layout.html" %}
+{% block content %}
+<!-- Page header with temperature toggle buttons -->
+<h2 class="mb-2 d-flex justify-content-between align-items-center">
+  <span>Compare Destinations</span>
+
+  <!-- Temperature toggle -->
+  <!-- Replace the whole toggle group in the header -->
+  <div class="btn-group btn-group-sm" role="group" aria-label="Series">
+    <input type="checkbox" class="btn-check" id="toggle-water" autocomplete="off" checked>
+    <label class="btn btn-outline-secondary" for="toggle-water">Water</label>
+
+    <input type="checkbox" class="btn-check" id="toggle-air" autocomplete="off" checked>
+    <label class="btn btn-outline-secondary" for="toggle-air">Air</label>
+  </div>
+</h2>
+
+<!-- Chart section: compares water/air temperatures across months -->
+<p class="text-muted">Temperatures across months</p>
+<div class="ratio ratio-21x9">
+  <canvas id="cmpChart"></canvas>
+</div>
+
+<!-- Comparison table: shows region, sites, and species for each destination -->
+<h5 class="mb-2">Other comparisons</h5>
+<div class="table-responsive">
+  <table class="table table-sm align-middle" id="cmpTable">
+    <thead>
+      <tr>
+        <th>Destination</th>
+        <th>Region</th>
+        <th class="text-center">Dive sites</th>
+        <th class="text-center">Species</th>
+        <th>Species list</th>
+      </tr>
+    </thead>
+    <tbody id="cmpTableBody"></tbody>
+  </table>
+</div>
+
+<!-- Pass selected destination IDs to JS -->
+<script>
+  const ids = {{ ids|tojson }};
+</script>
+<!-- Chart.js and comparison logic -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+{% endblock %}

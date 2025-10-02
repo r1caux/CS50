@@ -1,0 +1,32 @@
+sort1 uses: bubble sort
+
+How do you know?:
+reversed50000:  4.856s
+sorted50000:    0.408s
+
+sort2 uses: merge sort
+
+How do you know?: similar run times and faster than sort3 (selection sort)
+reversed50000:  0.251s
+sorted50000:    0.282s
+
+sort3 uses: selection sort
+
+How do you know?: similar run times but slower than sort2
+reversed50000:  2.881s
+sorted50000:    2.548s
+
+
+Info:
+n^2
+n log(n)
+n
+log(n)
+1
+
+Algorithm      |   O             |  Ω            |   Θ
+-----------------------------------------------------------
+merge sort     |   O(n log(n))   |  Ω(n log(n))  |   Θ(n log(n))  --> similar run times but faster than Θ(n^2)
+selection sort |   O(n^2)        |  Ω(n^2)       |   Θ(n^2)       --> similar run times but slower than Θ(n log(n))
+bubble sort    |   O(n^2)        |  Ω(n)         |   -            --> different run times for best/worst cases
+-----------------------------------------------------------

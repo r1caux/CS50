@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+    <div class="section">
+        <h2>Quotes</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Symbol</th>
+                    <th scope="col">Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ symbol.symbol }}</td>
+                    <td>{{ symbol.name }}</td>
+                    <td>{{ symbol.price }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

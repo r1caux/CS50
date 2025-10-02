@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Compare drawer
+   ========================================================================== */
+.compare-drawer{
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  border-radius: 10px;
+  padding: 6px 8px;
+  z-index: 999;
+  border: 1px solid rgba(0,0,0,0.1);
+  box-shadow: 0 6px 18px rgba(0,0,0,.08);
+
+  /* compact, centered, grows with content */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+}
+.compare-drawer .drawer-inner{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.compare-drawer .actions{
+  display: inline-flex;
+  gap: 6px;
+}

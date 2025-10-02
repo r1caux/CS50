@@ -1,0 +1,77 @@
+<!-- destination.html: Destination detail page -->
+<!-- Shows destination info, temperature graph/table, species, and dive sites -->
+{% extends "layout.html" %}
+{% block content %}
+<h2 class="mb-1">{{ d.name }}</h2>
+<p class="text-muted">{{ d.region }}</p>
+<!-- Toggle between graph and table views -->
+<div class="btn-group mb-3" role="group" aria-label="View toggle">
+  <button type="button" id="btnGraph" class="btn btn-outline-secondary btn-sm active">Graph</button>
+  <button type="button" id="btnTable" class="btn btn-outline-secondary btn-sm">Table</button>
+</div>
+
+
+<!-- Graph view: temperature chart -->
+<div id="viewGraph" class="d-none">
+  <div class="ratio ratio-21x9">
+    <canvas id="destChart"></canvas>
+  </div>
+</div>
+
+<!-- Table view: monthly temperature and season data -->
+<div id="viewTable">
+  <table class="table table-sm">
+    <thead><tr><th>Month</th><th>Water °C</th><th>Air °C</th><th>Season</th></tr></thead>
+    <tbody>
+      {% for m in months %}
+        <tr>
+          <td>{{ m.month }}</td>
+          <td>{{ '%.1f'|format(m.water_temp) if m.water_temp is not none }}</td>
+          <td>{{ '%.1f'|format(m.air_temp)   if m.air_temp   is not none }}</td>
+          <td>{{ m.season }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Pass monthly data to JS -->
+<script id="monthsData" type="application/json">
+  {{ months|tojson }}
+</script>
+
+<!-- Description, species, and dive sites -->
+<h5 class="mt-4">Description</h5>
+<p>
+  {% if d.description %}<p>{{ d.description }}</p>{% endif %}
+</p>
+
+<h5 class="mt-4">Species</h5>
+<p>
+  {% for s in species %}
+    <span class="badge bg-secondary me-1">{{ s.name }}</span>
+  {% endfor %}
+</p>
+
+<h5 class="mt-4">Dive Sites</h5>
+<div class="row g-3">
+  {% for s in sites %}
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-body">
+          <h6 class="card-title">{{ s.name }}</h6>
+          {% if s.description %}<p class="card-text">{{ s.description }}</p>{% endif %}
+          <small class="text-muted">
+            Depth: {{ s.depth_min or '?' }}–{{ s.depth_max or '?' }} m,
+            Vis: {{ s.visibility_min or '?' }}–{{ s.visibility_max or '?' }} m
+          </small>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/destination.js') }}"></script>
+{% endblock %}
+

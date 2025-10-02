@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Navbar search (inside navbar)
+   ========================================================================== */
+
+/* Desktop: absolutely align it; JS sets left/right and adds .ready to show */
+@media (min-width: 992px){
+  .navbar-search-abs{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1020;
+    visibility: hidden;          /* prevent flicker before JS aligns it */
+  }
+  .navbar-search-abs.ready{ visibility: visible; }
+}
+
+/* Mobile/tablet: normal flow, full width */
+@media (max-width: 991.98px){
+  .navbar-search-abs{
+    position: static;
+    width: 100%;
+    margin-left: .75rem;     /* small breathing room from brand */
+    margin-right: .75rem;
+    margin-top: .25rem;
+  }
+}
+
+/* Keep search + count on one line and allow shrinking */
+.navbar-search-abs {
+  display: flex;
+  align-items: center;
+  gap: .5rem;        /* matches .ms-2 spacing */
+  min-width: 0;      /* allow children to shrink inside absolute box */
+}
+
+/* Override Bootstrap's 100% width so input can share space with the count */
+.navbar-search-abs #destSearch {
+  flex: 1 1 auto;
+  width: auto;       /* override .form-control width:100% */
+  min-width: 8rem;   /* don't collapse too small */
+}
+
+/* Prevent wrapping of the number and reserve space for up to 3 digits */
+#destResultCount {
+  white-space: nowrap;
+  color: #408cff;   /* Bootstrap primary blue */
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+  display: inline-block;
+  min-width: 10ch;   /* enough for “999” plus “ results” spacing */
+  text-align: right;
+}

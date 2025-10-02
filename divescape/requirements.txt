@@ -1,0 +1,13 @@
+# requirements.txt: Python dependencies for DivEscape app
+# Install with: pip install -r requirements.txt
+
+# CS50 library for SQL and helpers
+cs50
+# Flask web framework
+Flask
+# Flask session management
+Flask-Session
+# Timezone support
+pytz
+# HTTP requests library
+requests
